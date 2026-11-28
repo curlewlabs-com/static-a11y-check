@@ -47,8 +47,11 @@ Node 24 or later. The package is `@curlewlabs-com/static-a11y-check`, and it
 is not on the npm registry: install it from a release's package tarball.
 
 ```sh
-npm install --save-dev https://github.com/curlewlabs-com/static-a11y-check/releases/download/v0.4.0/curlewlabs-com-static-a11y-check-0.4.0.tgz
+npm install --save-dev 'https://github.com/curlewlabs-com/static-a11y-check/releases/download/<tag>/curlewlabs-com-static-a11y-check-<version>.tgz'
 ```
+
+Copy the exact install command from the
+[latest release notes](https://github.com/curlewlabs-com/static-a11y-check/releases/latest).
 
 Its one dependency, pa11y-ci, brings puppeteer, which downloads the browser it
 pins when it installs. If your package manager holds back dependency install

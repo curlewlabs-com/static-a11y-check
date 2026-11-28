@@ -62,7 +62,9 @@ Releases use fixed `vMAJOR.MINOR.PATCH` tags. The repository blocks updates and
 deletions of those tags, and publishing the GitHub Release makes its tag and
 release assets immutable. After merging the release commit to `main`, tag it,
 build the package with `npm pack`, and create the release as a draft with the
-tarball attached; check it, then publish it.
+tarball attached. Under an `Install` heading in the draft notes, include the
+README's `npm install --save-dev` command with the exact tag and attached
+tarball filename. Check the draft, then publish it.
 
 ## License
 
