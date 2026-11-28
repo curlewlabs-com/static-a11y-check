@@ -141,11 +141,13 @@ if (runFailed(report, printReport(report, baseUrl))) process.exitCode = 1;
 
 Import `startStaticServer` from the same package to serve a built site without
 running checks. `await startStaticServer("dist")` starts a loopback server and
-returns `{ server, baseUrl }`. For `/about`, the server tries `about.html`,
-then `about/index.html`, then the file `about`. A trailing slash requests the
-index file directly (`/docs/` serves `docs/index.html`). HTML routes take
-precedence over direct file paths, so `/app.js` serves `app.js.html` if both
-files exist. Call `server.close()` when you finish with the site.
+returns `{ server, baseUrl }`. For `/about`, it selects the first existing
+path among `about.html`, `about/index.html`, and `about`, in that order. A
+trailing slash selects the index path directly (`/docs/` selects
+`docs/index.html`).
+The selected path must be a file. If `app.js.html` is a directory, it takes
+precedence over `app.js` and `/app.js` returns 404. Call `server.close()` when
+you finish with the site.
 
 ## Limits
 
