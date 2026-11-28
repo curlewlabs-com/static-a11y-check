@@ -25,10 +25,8 @@ technique; this packages it for a whole site, in CI.
 It also closes three gaps in running pa11y-ci by hand over a static build:
 
 - **URLs for a directory of files.** pa11y-ci needs URLs. The built-in server
-  answers the extensionless URLs static hosts serve (`/about` serves
-  `about.html`, `/docs/` serves `docs/index.html`), and every file at its own
-  path too, so each page is checked at the URL it deploys at. A site with no
-  pages fails rather than passing 0 of 0.
+  answers extensionless page URLs. See [From code](#from-code) for the
+  routing order. A site with no pages fails rather than passing 0 of 0.
 - **Technical failures fail the run.** pa11y-ci records a page it could not
   load (a navigation timeout, a crashed renderer) as an `Error` without counting
   it in `report.errors`. This command counts anything short of a pass as a
@@ -143,9 +141,11 @@ if (runFailed(report, printReport(report, baseUrl))) process.exitCode = 1;
 
 Import `startStaticServer` from the same package to serve a built site without
 running checks. `await startStaticServer("dist")` starts a loopback server and
-returns `{ server, baseUrl }`. Requests can use a file's own path or an
-extensionless URL, such as `/about` for `about.html` or `/docs/` for
-`docs/index.html`. Call `server.close()` when you finish with the site.
+returns `{ server, baseUrl }`. For `/about`, the server tries `about.html`,
+then `about/index.html`, then the file `about`. A trailing slash requests the
+index file directly (`/docs/` serves `docs/index.html`). HTML routes take
+precedence over direct file paths, so `/app.js` serves `app.js.html` if both
+files exist. Call `server.close()` when you finish with the site.
 
 ## Limits
 
