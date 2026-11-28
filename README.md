@@ -141,6 +141,12 @@ const { report, baseUrl } = await runChecks({ wwwDir: "dist" });
 if (runFailed(report, printReport(report, baseUrl))) process.exitCode = 1;
 ```
 
+Import `startStaticServer` from the same package to serve a built site without
+running checks. `await startStaticServer("dist")` starts a loopback server and
+returns `{ server, baseUrl }`. Requests can use a file's own path or an
+extensionless URL, such as `/about` for `about.html` or `/docs/` for
+`docs/index.html`. Call `server.close()` when you finish with the site.
+
 ## Limits
 
 - WCAG 2.1 AA, not 2.2: pa11y's axe runner fixes its tag list to the WCAG 2.0
