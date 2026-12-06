@@ -14,6 +14,18 @@ serve.
 This is a pre-1.0 project: fixes land on `main` and in the latest tagged
 release. There are no maintained older release branches.
 
+## Dependency advisories
+
+`npm audit` can report GHSA-c6wh-w8c3-cv3g through `pa11y-ci -> globby -> glob`.
+This package passes explicit page URLs to the pa11y-ci 5.0.0 library entry
+point. The glob call is in that version's standalone CLI, so filesystem
+`ignore` and `root` options never reach glob through this package. This entry
+applies until the package adopts a pa11y-ci release that drops glob 7 and
+resolves the advisory.
+[GitHub advisory](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g),
+[pa11y-ci library](https://github.com/pa11y/pa11y-ci/blob/5.0.0/lib/pa11y-ci.js#L63-L82),
+[pa11y-ci CLI](https://github.com/pa11y/pa11y-ci/blob/5.0.0/bin/pa11y-ci.js#L61-L72)
+
 ## Reporting a vulnerability
 
 Report security issues **privately** - do not open a public issue. Use GitHub's
