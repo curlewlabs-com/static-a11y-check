@@ -35,8 +35,10 @@ css-what to 8.1.0, and its tests run on that;
 `test/unit/sitemap-selectors.test.mjs` exercises the selectors pa11y-ci's
 sitemap reader parses with it. npm applies an override only in the project that
 declares it, so a project installing this package resolves css-what 6 unless it
-declares the same override. The override goes once `npm ls css-what` without it
-shows 8.1.0 or later under cheerio-select and css-select alike.
+declares the same override. The override goes once a fresh resolution without
+it (remove it, delete `node_modules` and `package-lock.json`, `npm install`)
+makes `npm ls css-what` list 8.1.0 or later under cheerio-select and css-select
+alike.
 
 ## Reporting a vulnerability
 

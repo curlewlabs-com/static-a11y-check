@@ -8,10 +8,10 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createRequire } from "node:module";
+import { requireFromPa11yCi } from "../../lib/browser.mjs";
 
-const require = createRequire(import.meta.url);
-const cheerio = require("cheerio");
+// The copy pa11y-ci itself resolves, wherever npm places it.
+const cheerio = requireFromPa11yCi("cheerio");
 
 test("sitemap selectors: a sitemap index lists its child sitemaps", () => {
   const $ = cheerio.load(
