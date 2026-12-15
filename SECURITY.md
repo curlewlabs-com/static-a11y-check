@@ -26,6 +26,14 @@ resolves the advisory.
 [pa11y-ci library](https://github.com/pa11y/pa11y-ci/blob/5.0.0/lib/pa11y-ci.js#L63-L82),
 [pa11y-ci CLI](https://github.com/pa11y/pa11y-ci/blob/5.0.0/bin/pa11y-ci.js#L61-L72)
 
+pa11y-ci 5.0.0 brings css-what 6 through `cheerio -> cheerio-select`, which
+GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942 and GHSA-9j36-46c5-8qff report as
+fixed in css-what 8.1.0. No cheerio-select release takes css-what 8, so this
+repository's `package.json` overrides css-what to 8.1.0, and its tests run on
+that. npm applies an override only in the project that declares it, so a
+project installing this package resolves css-what 6 unless it declares the same
+override.
+
 ## Reporting a vulnerability
 
 Report security issues **privately** - do not open a public issue. Use GitHub's
