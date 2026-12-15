@@ -28,11 +28,15 @@ resolves the advisory.
 
 pa11y-ci 5.0.0 brings css-what 6 through `cheerio -> cheerio-select`, which
 GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942 and GHSA-9j36-46c5-8qff report as
-fixed in css-what 8.1.0. No cheerio-select release takes css-what 8, so this
-repository's `package.json` overrides css-what to 8.1.0, and its tests run on
-that. npm applies an override only in the project that declares it, so a
-project installing this package resolves css-what 6 unless it declares the same
-override.
+fixed in css-what 8.1.0. cheerio-select's main branch takes css-what 8.1.0
+([cheerio-select#1287](https://github.com/cheeriojs/cheerio-select/pull/1287)),
+but no release carries it yet, so this repository's `package.json` overrides
+css-what to 8.1.0, and its tests run on that;
+`test/unit/sitemap-selectors.test.mjs` exercises the selectors pa11y-ci's
+sitemap reader parses with it. npm applies an override only in the project that
+declares it, so a project installing this package resolves css-what 6 unless it
+declares the same override. The override goes once `npm ls css-what` without it
+shows 8.1.0 or later under cheerio-select and css-select alike.
 
 ## Reporting a vulnerability
 
