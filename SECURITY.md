@@ -40,6 +40,28 @@ it (remove it, delete `node_modules` and `package-lock.json`, `npm install`)
 makes `npm ls css-what` list 8.1.0 or later under cheerio-select and css-select
 alike.
 
+cheerio 1.2.0 also brings parse5 7, which GHSA-wp8c-jm64-5g84 reports as fixed
+in parse5 8.1.1, and domutils 3, which GHSA-67qx-9g9r-35qr,
+GHSA-42h4-gpjh-8xhf, GHSA-qx47-vpjg-465w, GHSA-f3vc-4w2g-4762,
+GHSA-5pwf-qwq7-cwxj and GHSA-pvqx-4ghw-x6gp report as fixed in domutils 4.1.0.
+cheerio's main branch takes both
+([package.json](https://github.com/cheeriojs/cheerio/blob/3efa2b905b518818ea9ac26213bddb05dca8c06c/package.json#L116-L119)),
+but no release carries them yet. This package never loads cheerio: the only
+code in its install that does is pa11y-ci's standalone CLI, whose sitemap
+reader parses a sitemap with it, and this package calls the library entry point
+with page URLs instead.
+[pa11y-ci sitemap reader](https://github.com/pa11y/pa11y-ci/blob/5.0.0/bin/pa11y-ci.js#L202-L235)
+
+`package.json` overrides parse5 to 8.1.1, and the sitemap selector tests load
+cheerio, and parse5 with it, on that override. It goes on the terms the
+css-what override does, once `npm ls parse5` lists 8.1.1 or later under cheerio,
+parse5-htmlparser2-tree-adapter and parse5-parser-stream alike. No override
+reaches the domutils fix: on domutils 4, which is ESM-only and dropped
+deprecated functions, css-select 5, cheerio 1.2.0's selector engine, fails with
+`adapter.isTag is not a function`, and so do the sitemap selector tests. This
+domutils entry applies until the package adopts a pa11y-ci release whose
+cheerio takes domutils 4.1.0 or later.
+
 ## Reporting a vulnerability
 
 Report security issues **privately** - do not open a public issue. Use GitHub's

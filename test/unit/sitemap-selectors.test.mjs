@@ -1,10 +1,11 @@
 // pa11y-ci's sitemap reader loads cheerio through CommonJS and selects with
 // `sitemapindex`, `sitemap > loc` and `url > loc`
 // (https://github.com/pa11y/pa11y-ci/blob/5.0.0/bin/pa11y-ci.js#L202-L235).
-// This repository overrides css-what, the selector parser under cheerio, to a
-// major cheerio-select was not released against, and nothing else here reaches
-// that parser: the package passes page URLs to pa11y-ci's library, never a
-// sitemap. This guards that the override still parses those selectors.
+// This repository overrides css-what, the selector parser under cheerio, and
+// parse5, which cheerio loads, to majors their dependents were not released
+// against, and nothing else here reaches either: the package passes page URLs
+// to pa11y-ci's library, never a sitemap. This guards that cheerio still loads
+// on the overrides and parses those selectors.
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
